@@ -6,9 +6,9 @@ Scraping, procesamiento y predicción de productos de **seguridad electrónica**
 
 **Capstone Project · Samsung Innovation Campus 2026 · Comisión 1**
 
-**Sitio web con demo interactiva:** https://spandrio.github.io/metis-capstone/web/
+**Sitio web con demo interactiva:** https://metisanalytics.com.ar
 
-**Dominio:** metisanalytics.com.ar (registrado en NIC Argentina el 28/11/2026) · **Contacto:** somosmetisanalytics@gmail.com
+**Dominio propio** registrado en NIC Argentina el 28/11/2026 · **Contacto:** somosmetisanalytics@gmail.com
 
 | Integrante | Rol | Aporte principal |
 |---|---|---|
