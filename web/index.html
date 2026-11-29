@@ -285,10 +285,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
   <form class="fp rv" id="formPiloto">
     <input name="nombre" placeholder="Tu nombre" required>
     <input name="comercio" placeholder="Tu comercio" required>
-    <select name="rubro" required><option value="">¿Qué rubro querés analizar?</option><option>Seguridad para el hogar</option><option>Electrónica</option><option>Herramientas</option><option>Hogar y deco</option><option>Otro</option></select>
+    <input name="rubro" list="rubros" placeholder="¿Qué vendés? Ej.: artículos de pastelería" required>
+    <datalist id="rubros"><option>Seguridad para el hogar</option><option>Artículos de pastelería</option><option>Electrónica</option><option>Celulares y accesorios</option><option>Herramientas</option><option>Hogar y deco</option><option>Repuestos de auto</option><option>Cosmética</option><option>Juguetes</option></datalist>
     <input name="email" type="email" placeholder="Tu mail" required>
-    <button class="btn nar" type="submit">Quiero mi piloto <span class="fl">→</span></button>
-    <div class="gracias" id="gracias">Listo. Se abrió tu correo con el pedido. Te respondemos en menos de 48 horas.</div>
+    <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn nar" type="submit" id="btnPiloto">Quiero mi piloto <span class="fl">→</span></button>
+    <div class="gracias" id="gracias">Listo, recibimos tu pedido. Te llegó un mail de confirmación y en menos de 48 horas te mandamos tu primer reporte.</div>
   </form>
 </div></section>
 
@@ -456,11 +458,25 @@ const BANDA = { abajo: ['ab', 'Barato'], dentro: ['de', 'En precio'], arriba: ['
 })();
 
 /* ---------- pedir piloto ---------- */
-$('#formPiloto').addEventListener('submit', e => {
+/* El pedido va a Make: a Metis le llega el pedido y a la persona una confirmación.
+   Si Make no responde, se abre el correo del visitante con el pedido ya escrito. */
+const PEDIDOS_URL = 'https://hook.us2.make.com/uo40v2b2sfh1ikybj8smx45g57x3gjdn';
+$('#formPiloto').addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const cuerpo = `Hola, soy ${d.nombre} de ${d.comercio}. Quiero el piloto de 30 días de Metis Analytics para el rubro ${d.rubro}. Mi mail es ${d.email}.`;
-  location.href = `mailto:${METIS_MAIL}?subject=${encodeURIComponent('Piloto Metis Analytics · ' + d.comercio)}&body=${encodeURIComponent(cuerpo)}`;
+  if (d.web) return;  // campo trampa: solo lo completan los bots
+  delete d.web;
+  const btn = $('#btnPiloto');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await fetch(PEDIDOS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...d, origen: location.hostname }) });
+    e.target.querySelectorAll('input, button').forEach(el => el.style.display = 'none');
+  } catch {
+    const cuerpo = `Hola, soy ${d.nombre} de ${d.comercio}. Quiero el piloto de 30 días de Metis Analytics para el rubro ${d.rubro}. Mi mail es ${d.email}.`;
+    location.href = `mailto:${METIS_MAIL}?subject=${encodeURIComponent('Piloto Metis Analytics · ' + d.comercio)}&body=${encodeURIComponent(cuerpo)}`;
+    btn.disabled = false; btn.innerHTML = 'Quiero mi piloto <span class="fl">→</span>';
+    $('#gracias').textContent = 'Se abrió tu correo con el pedido ya escrito: mandalo y te respondemos en menos de 48 horas.';
+  }
   $('#gracias').style.display = 'block';
 });
 
