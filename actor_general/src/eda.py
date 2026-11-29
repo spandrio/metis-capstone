@@ -4,7 +4,6 @@ Genera, para cualquier rubro:
 - EDA_RESUMEN (JSON): estadísticas, frecuencias, correlaciones, selección de features y métrica de negocio.
 - EDA_REPORTE (PDF de 2 páginas): los mismos gráficos listos para subir a Drive con Make.
 """
-from __future__ import annotations
 
 import io
 
@@ -116,8 +115,8 @@ def eda_pdf(df: pd.DataFrame, resumen: dict, target: str = "vende_mucho") -> byt
                                    (gs[1, 1], df["marca"].value_counts().head(10), "Top 10 marcas")]:
             ax = fig.add_subplot(pos)
             s = serie.sort_values()
-            ax.barh([str(i)[:28] for i in s.index], s.values, color=AZUL)
-            ax.bar_label(ax.containers[0], labels=[f" {v}" for v in s.values], fontsize=9, color=TINTA)
+            ax.barh(s.index.astype(str).str[:28], s.values, color=AZUL)
+            ax.bar_label(ax.containers[0], labels=(" " + s.astype(str)).tolist(), fontsize=9, color=TINTA)
             ax.set_title(titulo, loc="left"); ax.grid(axis="y", visible=False)
         pdf.savefig(fig); plt.close(fig)
 
@@ -148,9 +147,11 @@ def eda_pdf(df: pd.DataFrame, resumen: dict, target: str = "vende_mucho") -> byt
         orden = [("abajo", "Más de 10 % abajo"), ("dentro", "Dentro de ±10 %"), ("arriba", "Más de 10 % arriba")]
         ax = fig.add_subplot(gs[1, 0]); x = np.arange(3); w = 0.38
         v1 = [b[k]["pct_publicaciones"] for k, _ in orden]; v2 = [b[k]["pct_alta_rotacion"] for k, _ in orden]
-        for vals, off, col, lab in [(v1, -w / 2, GRIS, "% de publicaciones"), (v2, w / 2, AZUL, "% con alta rotación")]:
+        etiqueta = lambda vals: list(map(lambda v: _fmt(v, 1) + " %", vals))
+        series = [(v1, -w / 2, GRIS, "% de publicaciones", etiqueta(v1)), (v2, w / 2, AZUL, "% con alta rotación", etiqueta(v2))]
+        for vals, off, col, lab, etq in series:
             bars = ax.bar(x + off, vals, w, color=col, label=lab)
-            ax.bar_label(bars, labels=[_fmt(v, 1) + " %" for v in vals], padding=3, fontsize=9, color=TINTA)
+            ax.bar_label(bars, labels=etq, padding=3, fontsize=9, color=TINTA)
         ax.set_xticks(x); ax.set_xticklabels([t for _, t in orden]); ax.legend(frameon=False)
         ax.set_ylim(0, max(v1 + v2) + 12)
         ax.set_title("Métrica de negocio: distancia al precio promedio", loc="left")

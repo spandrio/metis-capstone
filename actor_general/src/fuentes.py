@@ -4,7 +4,6 @@ Los datos siempre entran por el input del actor, de dos formas:
 - modo "busqueda": llama al scraper de Mercado Libre en Apify con las búsquedas del rubro.
 - modo "archivo": descarga el CSV crudo desde un link (por ejemplo, el de Drive que manda Make).
 """
-from __future__ import annotations
 
 import io
 

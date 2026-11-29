@@ -9,7 +9,6 @@ Todo el ETL y el EDA corren adentro del actor (requisito para el flujo con Make)
 - EDA_RESUMEN (JSON) y EDA_REPORTE (PDF): análisis exploratorio del rubro.
 - RESUMEN (JSON) y RESULTADOS_CSV (CSV): KPIs y predicciones del modelo.
 """
-from __future__ import annotations
 
 import json
 import pickle

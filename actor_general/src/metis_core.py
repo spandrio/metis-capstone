@@ -4,7 +4,6 @@ Funciona para cualquier rubro de Mercado Libre: no depende de categorías fijas,
 usa la categoría que trae la publicación (domainId) y compara cada producto
 contra su propia categoría.
 """
-from __future__ import annotations
 
 import re
 
