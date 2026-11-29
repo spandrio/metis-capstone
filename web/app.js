@@ -3,7 +3,7 @@
    y el modelo general exportado del pickle (assets/modelo.json). */
 const CONFIG = {
   // Mail del equipo que recibe los pedidos de piloto. Si queda vacío, el formulario muestra el aviso igual.
-  email: 'ramirospandrio@gmail.com'
+  email: 'somosmetisanalytics@gmail.com'
 };
 
 const $ = (s, el = document) => el.querySelector(s);
