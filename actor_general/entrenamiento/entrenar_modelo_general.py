@@ -15,7 +15,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.model_selection import cross_val_score, train_test_split
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actor" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from metis_core import FEATURES, metricas_negocio, preparar, target_vende_mucho  # noqa: E402
 
 
@@ -23,7 +23,7 @@ def cargar(args):
     partes = []
     for a in args:
         rubro, archivos = a.split("=", 1)
-        crudo = pd.concat([pd.read_csv(f, low_memory=False) for f in archivos.split(",")], ignore_index=True)
+        crudo = pd.concat(map(lambda f: pd.read_csv(f, low_memory=False), archivos.split(",")), ignore_index=True)
         df = metricas_negocio(preparar(crudo, rubro))
         df["vende_mucho"] = target_vende_mucho(df)
         partes.append(df)
