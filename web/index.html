@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metis Analytics · Inteligencia competitiva para Mercado Libre</title>
 <meta name="description" content="Cada semana relevamos a tu competencia en Mercado Libre, comparamos cada precio con su categoría y predecimos qué se va a vender. Vos recibís la decisión lista.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1A3A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%23F6F3EC'%3Em%3C/text%3E%3Ccircle cx='50' cy='42' r='5' fill='%23F28C28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../branding/icono.svg">
 <link rel="apple-touch-icon" href="../branding/icono-512.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metis Analytics · Inteligencia competitiva para Mercado Libre">
@@ -13,353 +15,459 @@
 <meta property="og:url" content="https://metisanalytics.com.ar/web/">
 <meta property="og:image" content="https://metisanalytics.com.ar/branding/fondo-zoom-oscuro.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{--navy:#0E1A3A;--navy2:#16264F;--crema:#F6F3EC;--blanco:#FFFFFF;--naranja:#F28C28;--naranja2:#C2620F;--lima:#D7F36B;--cielo:#8FB7FF;--rosa:#FF9EB1;--rojo:#E2533F;--verde:#1F8A5B;--gris:#5E6678;--linea:#E7E2D7;--d:'Space Grotesk',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--navy);background:var(--blanco);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.025em;line-height:1.04}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--b);padding:13px 20px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn .fl{transition:transform .2s}.btn:hover .fl{transform:translateX(3px)}
+.btn.prim{background:var(--navy);color:#fff}
+.btn.prim:hover{background:#1F3166}
+.btn.nar{background:var(--naranja);color:var(--navy)}
+.btn.sec{background:rgba(255,255,255,.7);color:var(--navy);backdrop-filter:blur(8px)}
+.eti{font:600 13px var(--b);color:var(--naranja2);letter-spacing:.01em}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.sol{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linea)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+nav img{height:32px}
+nav ul{display:flex;gap:30px;list-style:none;font:500 15px var(--b)}
+nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1}
+
+/* ---------- hero estilo gradiente vivo ---------- */
+.hero{position:relative;min-height:100vh;padding:130px 0 90px;overflow:hidden}
+.hero canvas#grad{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(0 0,100% 0,100% 64%,0 92%)}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 62%);clip-path:polygon(0 0,100% 0,100% 64%,0 92%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,88px)}
+.hero p.sub{font-size:19px;line-height:1.55;color:#38415A;margin-top:24px;max-width:500px}
+.hero .ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .nota{margin-top:22px;font-size:13.5px;color:var(--gris)}
+/* tablero en vivo */
+.escena{position:relative;height:540px}
+.tablero{position:absolute;right:0;top:10px;width:100%;max-width:580px;background:#fff;border-radius:18px;box-shadow:0 50px 100px -20px rgba(14,26,58,.35),0 30px 60px -30px rgba(14,26,58,.4);overflow:hidden;transform:perspective(1600px) rotateY(-9deg) rotateX(4deg);transform-origin:right center}
+.tb-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.tb-top b{font:600 14px var(--b)}.tb-top span{font-size:12px;color:var(--gris)}
+.vivo{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--b);color:var(--verde);background:#E7F5EE;padding:4px 9px;border-radius:99px}
+.vivo:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--verde);animation:lat 1.4s infinite}
+@keyframes lat{50%{opacity:.25}}
+.tb-k{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #EEEAE1}
+.tb-k div{padding:14px 18px;border-right:1px solid #EEEAE1}.tb-k div:last-child{border:0}
+.tb-k small{font-size:11.5px;color:var(--gris)}
+.tb-k b{display:block;font:700 26px var(--d);margin-top:4px}
+.tb-graf{padding:14px 18px 6px}
+.tb-graf small{font-size:11.5px;color:var(--gris)}
+.barras{display:flex;align-items:flex-end;gap:4px;height:96px;margin-top:10px}
+.barras i{flex:1;border-radius:3px 3px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1);height:4px}
+.tb-filas{padding:4px 18px 12px}
+.tb-fila{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #F2EFE8;font-size:12.5px;animation:fila .6s ease both}
+@keyframes fila{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tb-fila .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font:600 11px var(--b);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.pill.ab{background:#EEF8D2;color:#4D6B0B}.pill.de{background:#E3EDFF;color:#2D4E99}.pill.ar{background:#FFE4E0;color:#A3301F}
+.aviso{position:absolute;left:-10px;bottom:24px;width:290px;background:var(--navy);color:#fff;border-radius:16px;padding:16px;box-shadow:0 30px 60px -20px rgba(14,26,58,.6);animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.aviso small{font-size:11px;color:#9FB0D6}
+.aviso b{display:block;font:600 15px var(--b);margin:6px 0 4px}
+.aviso p{font-size:12.5px;color:#C9D3E8;line-height:1.4}
+
+/* ---------- cifras ---------- */
+.cifras{background:var(--navy);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+.cifras:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(143,183,255,.18) 1px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.cifras .wrap{position:relative}
+.cifras h2{font-size:clamp(34px,4.4vw,56px);max-width:760px}
+.cifras h2 span{color:#9FB0D6}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.nums b{display:block;font:700 clamp(40px,4.6vw,60px) var(--d);letter-spacing:-.03em}
+.nums div{border-left:1px solid rgba(255,255,255,.16);padding-left:20px}
+.nums span{color:#AEBBD8;font-size:15px;line-height:1.45;display:block;margin-top:6px}
+
+/* ---------- relato con scroll fijo ---------- */
+.relato{position:relative;height:520vh;background:var(--crema)}
+.fijo{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:30px;max-width:1180px;margin:0 auto;padding:70px 24px 20px}
+.pasos{position:relative}
+.paso{position:absolute;top:50%;left:0;right:0;transform:translateY(-40%);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+.paso.on{opacity:1;transform:translateY(-50%)}
+.paso .n{font:600 13px var(--b);color:var(--naranja2)}
+.paso h2{font-size:clamp(34px,4vw,52px);margin-top:12px}
+.paso p{font-size:18px;line-height:1.55;color:var(--gris);margin-top:16px;max-width:440px}
+.paso .dato{margin-top:26px;font:700 48px var(--d)}
+.paso .dato small{display:block;font:500 14px var(--b);color:var(--gris);margin-top:4px}
+.prog{position:absolute;left:0;bottom:-220px;display:flex;gap:6px}
+.prog i{width:28px;height:4px;border-radius:99px;background:#DCD6C8;transition:background .3s,width .3s}
+.prog i.on{background:var(--navy);width:44px}
+.lienzo{position:relative;height:min(76vh,640px);background:#fff;border-radius:24px;box-shadow:0 30px 70px -30px rgba(14,26,58,.3);overflow:hidden}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%}
+.ejes{position:absolute;left:24px;right:24px;bottom:16px;display:flex;justify-content:space-between;font:500 12px var(--b);color:var(--gris);opacity:0;transition:opacity .4s}
+.ejes.on{opacity:1}
+.leyenda{position:absolute;left:24px;top:20px;display:flex;gap:14px;font:500 12px var(--b);color:var(--gris);opacity:0;transition:opacity .4s}
+.leyenda.on{opacity:1}
+.leyenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mail{position:absolute;inset:40px 40px auto 40px;background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 30px 60px -30px rgba(14,26,58,.35);opacity:0;transform:translateY(30px) scale(.96);transition:opacity .5s,transform .5s;pointer-events:none}
+.mail.on{opacity:1;transform:none}
+.mail .cab{padding:16px 18px;border-bottom:1px solid #EEEAE1}
+.mail .cab small{font-size:12px;color:var(--gris)}
+.mail .cab b{display:block;font:600 16px var(--b);margin-top:4px}
+.mail .cuerpo{padding:8px 18px 14px}
+
+/* ---------- bento ---------- */
+section.bloque{padding:120px 0}
+.cab-sec h2{font-size:clamp(36px,4.6vw,60px);max-width:820px;margin-top:12px}
+.cab-sec h2 span{color:#8A92A6}
+.cab-sec p{font-size:19px;line-height:1.55;color:var(--gris);max-width:620px;margin-top:18px}
+.cab-sec p.eti{font:600 13px var(--b);color:var(--naranja2);margin-top:0}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:16px;margin-top:56px}
+.cel{position:relative;border-radius:22px;padding:26px;overflow:hidden;background:#F5F2EA;transition:transform .3s,box-shadow .3s}
+.cel:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(14,26,58,.35)}
+.cel h3{font-size:22px}.cel p{color:var(--gris);font-size:15px;line-height:1.5;margin-top:8px;max-width:330px}
+.c1{grid-column:span 4;grid-row:span 2;background:var(--navy);color:#fff}.c1 p{color:#B7C2DA}
+.c2{grid-column:span 2;grid-row:span 2}
+.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2;background:var(--naranja)}.c5 p{color:#4A2A0A}
+.semaforo{position:absolute;left:26px;right:26px;bottom:26px;display:flex;flex-direction:column;gap:10px}
+.sem-f{display:grid;grid-template-columns:1fr 150px 70px;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.sem-f .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sem-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);position:relative}
+.sem-bar i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.anillo{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:190px;height:190px}
+.anillo circle{fill:none;stroke-width:14}
+.anillo .base{stroke:#E5E0D4}.anillo .val{stroke:var(--naranja);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.anillo text{font:700 40px var(--d);fill:var(--navy);text-anchor:middle}
+.chips{position:absolute;left:26px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:#fff;border-radius:99px;padding:7px 12px;font:600 12.5px var(--b)}
+
+/* ---------- multirrubro ---------- */
+.rubros{background:var(--navy);color:#fff;padding:130px 0;text-align:center;overflow:hidden}
+.rubros h2{font-size:clamp(46px,7vw,104px)}
+.rubros .tipeo{color:var(--lima)}
+.rubros .cursor{display:inline-block;width:.06em;height:.85em;background:var(--lima);vertical-align:-.06em;margin-left:.04em;animation:lat 1s steps(1) infinite}
+.rubros p{color:#B7C2DA;font-size:19px;line-height:1.55;max-width:640px;margin:26px auto 0}
+
+/* ---------- planes y piloto ---------- */
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.plan{border:1px solid var(--linea);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.dest{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan .pr{font:700 44px var(--d)}.plan .pr small{font:500 15px var(--b);opacity:.6}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;flex:1}
+.plan li:before{content:'✓';color:var(--naranja);font-weight:700;margin-right:8px}
+.ahorro-linea{margin-top:26px;font-size:17px;color:var(--gris)}
+.ahorro-linea b{color:var(--navy)}
+.piloto{background:var(--crema);padding:120px 0}
+.piloto .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.piloto h2{font-size:clamp(38px,4.8vw,64px)}
+form.fp{background:#fff;border-radius:22px;padding:28px;box-shadow:0 30px 70px -40px rgba(14,26,58,.4);display:flex;flex-direction:column;gap:12px}
+form.fp input,form.fp select{font:500 15.5px var(--b);padding:14px 16px;border:1.5px solid var(--linea);border-radius:12px;background:#FDFCF9;color:var(--navy);outline:0}
+form.fp input:focus,form.fp select:focus{border-color:var(--naranja)}
+.gracias{display:none;background:#E7F5EE;color:var(--verde);padding:12px 14px;border-radius:12px;font-size:14px}
+.equipo{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.miembro{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 14px var(--d);color:var(--navy)}
+.miembro b{display:block;font-size:15px}.miembro span{font-size:13px;color:var(--gris)}
+footer{padding:34px 0;border-top:1px solid var(--linea);font-size:13.5px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:960px){
+  .hero:after{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.7) 55%,rgba(255,255,255,.2))}
+  .hero .wrap,.piloto .grid{grid-template-columns:1fr}
+  .escena{height:520px}.tablero{transform:none}
+  nav ul{display:none}
+  .nums{grid-template-columns:1fr 1fr}
+  .fijo{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:80px}
+  .pasos{height:230px}.paso h2{font-size:30px}.paso p{font-size:15px}.paso .dato{display:none}.prog{display:none}
+  .lienzo{height:52vh}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.cel{min-height:220px}.c1,.c2,.c3,.c4,.c5{grid-column:span 2;grid-row:auto}.c1{min-height:420px}.c2{min-height:340px}
+  .planes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<nav id="nav"><div class="wrap"><img src="../branding/logo.svg" alt="Metis Analytics"><ul><li><a href="#como">Cómo funciona</a></li><li><a href="#servicio">Servicio</a></li><li><a href="#planes">Planes</a></li></ul><a class="btn prim" href="#piloto">Pedir piloto <span class="fl">→</span></a></div></nav>
 
-<div id="intro" aria-hidden="true">
-  <div class="logo-grande"><span>m</span><span>e</span><span>t</span><span>i</span><span>s</span><span><b>.</b></span></div>
-  <small>Analytics</small>
-</div>
-
-<nav id="nav">
+<header class="hero">
+  <canvas id="grad"></canvas>
   <div class="wrap">
-    <a class="marca" href="#hero"><b>metis<i>.</i></b><small>analytics</small></a>
-    <ul>
-      <li><a href="#como">Cómo funciona</a></li>
-      <li><a href="#demo">Probalo</a></li>
-      <li><a href="#numeros">Números</a></li>
-      <li><a href="#calculadora">Ahorro</a></li>
-      <li><a href="#planes">Planes</a></li>
-    </ul>
-    <a class="btn prim" href="#contacto">Pedí tu piloto <span class="flecha">→</span></a>
-  </div>
-</nav>
-
-<!-- ================= HERO ================= -->
-<header id="hero">
-  <div class="glow g1"></div><div class="glow g2"></div>
-  <div class="flota" id="flota"></div>
-  <div class="sticker" data-sticker="etiqueta" style="width:118px;left:7%;top:20%;transform:rotate(-12deg)"></div>
-  <div class="sticker" data-sticker="rayo" style="width:96px;right:9%;top:17%;transform:rotate(10deg)"></div>
-  <div class="sticker" data-sticker="grafico" style="width:124px;right:14%;bottom:22%;transform:rotate(-6deg)"></div>
-  <div class="wrap hero-in">
-    <span class="tag" style="background:rgba(242,140,40,.18);color:#FFC58C"><i></i>Inteligencia competitiva · Mercado Libre</span>
-    <h1 style="margin-top:26px">
-      <span class="lin"><span>Llegá <em class="s">antes</em></span></span>
-      <span class="lin"><span>que tu competencia.</span></span>
-    </h1>
-    <p class="lead">Cada semana relevamos a tu competencia en Mercado Libre, comparamos cada precio con su categoría y predecimos qué se va a vender. <b>Vos recibís la decisión lista: qué vender, a qué precio y cuándo promocionar.</b></p>
-    <div class="hero-cta">
-      <a class="btn prim" href="#demo">Probalo con datos reales <span class="flecha">→</span></a>
-      <a class="btn sec" href="#como">Cómo funciona</a>
+    <div>
+      <p class="eti">Inteligencia competitiva para Mercado Libre</p>
+      <h1 style="margin-top:16px">Vendé lo que rota, al precio justo.</h1>
+      <p class="sub">Cada semana leemos a tu competencia, comparamos cada precio con su categoría y predecimos qué se va a vender. Vos recibís la decisión lista por mail.</p>
+      <div class="ctas"><a class="btn prim" href="#piloto">Pedir piloto gratis <span class="fl">→</span></a><a class="btn sec" href="#como">Ver cómo funciona</a></div>
+      <p class="nota">30 días gratis · después US$ 30 por mes · sin contrato</p>
+    </div>
+    <div class="escena">
+      <div class="tablero" id="tablero">
+        <div class="tb-top"><div><b>Reporte semanal · Seguridad para el hogar</b><br><span>Relevamiento del 18/11/2026</span></div><span class="vivo">En vivo</span></div>
+        <div class="tb-k">
+          <div><small>Publicaciones</small><b id="tk1">0</b></div>
+          <div><small>En precio</small><b id="tk2">0 %</b></div>
+          <div><small>Oportunidades</small><b id="tk3">0</b></div>
+        </div>
+        <div class="tb-graf"><small>Precio de la competencia frente al promedio de su categoría</small><div class="barras" id="barras"></div></div>
+        <div class="tb-filas" id="filas"></div>
+      </div>
+      <div class="aviso" id="aviso"><small>Metis Analytics · lunes 8:00</small><b>Tu reporte ya está listo</b><p id="avisoTxt">Encontramos oportunidades para stockear esta semana.</p></div>
     </div>
   </div>
-  <div class="ticker"><div class="pista" id="ticker"></div></div>
 </header>
 
-<!-- ================= KINETIC ================= -->
-<section id="kinetic">
-  <div class="pin">
-    <svg class="trazo" id="trazo1" width="260" height="140" viewBox="0 0 260 140" style="left:8%;top:14%"><path d="M8 120 C 60 10, 160 10, 190 70 S 250 120, 240 40" fill="none" stroke="#111A33" stroke-width="3" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/><path d="M228 52 l12 -14 l6 18" fill="none" stroke="#111A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
-    <div class="sticker" data-sticker="lupa" style="width:120px;right:9%;top:16%;transform:rotate(8deg);opacity:0" id="kinStk1"></div>
-    <div class="sticker" data-sticker="carrito" style="width:110px;left:10%;bottom:16%;transform:rotate(-8deg);opacity:0" id="kinStk2"></div>
-    <div class="kin-line" data-kin>qué vender,</div>
-    <div class="kin-line serif" data-kin>a qué precio</div>
-    <div class="kin-line" data-kin>y cuándo.</div>
-    <p id="kinP">Los comercios ponen sus precios a ojo: revisan a mano cientos de publicaciones, los datos se vencen en una semana y llegan tarde a las promociones. Metis mira el mercado por vos.</p>
+<section class="cifras"><div class="wrap">
+  <h2 class="rv">Datos reales de tu mercado. <span>No suposiciones.</span></h2>
+  <div class="nums">
+    <div class="rv"><b data-n="1102">0</b><span>publicaciones relevadas en seguridad para el hogar</span></div>
+    <div class="rv"><b data-n="7.1" data-d="1" data-s=" %">0</b><span>del mercado está en precio frente a su categoría</span></div>
+    <div class="rv"><b data-n="2.2" data-d="1" data-p="×">0</b><span>más rotación en los productos más baratos que su categoría</span></div>
+    <div class="rv"><b data-n="9" data-s=" de 10">0</b><span>aciertos del modelo al predecir si un producto se vende bien</span></div>
   </div>
-</section>
+</div></section>
 
-<!-- ================= PROBLEMA ================= -->
-<section class="bloque" id="problema">
-  <div class="wrap">
-    <span class="tag rev"><i></i>El problema</span>
-    <h2 class="titulo rev">Relevar a mano te hace <em class="s">llegar tarde.</em></h2>
-    <div class="grid">
-      <div class="contador rev">
-        <div class="num"><span data-cuenta="12">0</span><small>horas</small></div>
-        <p>por semana pierde un equipo comercial de 3 personas mirando precios de la competencia a mano. Cuando termina, los precios ya cambiaron.</p>
-        <div class="equiv">
-          <div><b><span data-cuenta="52">0</span> h</b><span>por mes</span></div>
-          <div><b>US$ <span data-cuenta="222">0</span></b><span>de sueldo por mes, sin cargas</span></div>
-        </div>
-      </div>
-      <div class="cita rev">
-        <div class="sticker" data-sticker="estrella" style="width:70px;right:-18px;top:-26px;transform:rotate(14deg)"></div>
-        <blockquote>Pierdo ventas porque llego tarde. Quiero saber antes que mi competencia qué vender, a qué precio y cuándo promocionar.</blockquote>
-        <div class="quien"><div class="avatar">DO</div><div><b>Diana Osorio</b><span>Vértice Comercial · 4 canales de venta</span></div></div>
-      </div>
+<section class="relato" id="como">
+  <div class="fijo">
+    <div class="pasos" id="pasos">
+      <div class="paso on"><p class="n">01 · Relevamos</p><h2>Leemos todo tu mercado.</h2><p>Cada publicación de tu competencia en Mercado Libre: precio, cuotas, envío, reseñas y descuentos.</p><div class="dato">1.102<small>publicaciones relevadas</small></div></div>
+      <div class="paso"><p class="n">02 · Ordenamos</p><h2>Limpiamos y agrupamos.</h2><p>Sacamos duplicados y datos incompletos, y agrupamos cada producto en su categoría.</p><div class="dato">1.088<small>productos listos para analizar</small></div></div>
+      <div class="paso"><p class="n">03 · Comparamos</p><h2>Caro, barato o en precio.</h2><p>Cada precio frente al promedio de su categoría. Casi nadie está donde tiene que estar.</p><div class="dato">7,1 %<small>del mercado está en precio</small></div></div>
+      <div class="paso"><p class="n">04 · Predecimos</p><h2>Qué se va a vender.</h2><p>Un modelo entrenado con el mercado real marca los productos que van a rotar. Acierta 9 de cada 10 veces.</p><div class="dato">0,918<small>exactitud en validación cruzada</small></div></div>
+      <div class="paso"><p class="n">05 · Te avisamos</p><h2>La decisión, en tu mail.</h2><p>Todos los lunes te llega qué vender, a qué precio y cuándo promocionar. Vos no tocás nada.</p><div class="dato">0 h<small>de trabajo manual para tu equipo</small></div></div>
+      <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="dolores">
-      <div class="dolor rev"><div class="ico" style="background:#E2EBFF">⏱</div><h3>Relevamiento manual</h3><p>Cientos de publicaciones revisadas una por una y copiadas a una planilla.</p></div>
-      <div class="dolor rev"><div class="ico" style="background:#FFE6CC">⌛</div><h3>Datos que se vencen</h3><p>Precios, cuotas y promociones de la competencia cambian todas las semanas.</p></div>
-      <div class="dolor rev"><div class="ico" style="background:#E9F8D2">🎯</div><h3>Decisiones a ojo</h3><p>Precio, stock y combos se definen por intuición, sin saber cómo está el mercado.</p></div>
+    <div class="lienzo">
+      <canvas id="puntos"></canvas>
+      <div class="leyenda" id="leyenda"></div>
+      <div class="ejes" id="ejes"><span>Más baratos</span><span style="position:absolute;left:33.3%;transform:translateX(-50%)">Promedio de la categoría</span><span>Más caros</span></div>
+      <div class="mail" id="mail"><div class="cab"><small>De: Metis Analytics · Para: vos</small><b>Tus oportunidades de esta semana</b></div><div class="cuerpo" id="mailFilas"></div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= CÓMO FUNCIONA ================= -->
-<section class="bloque" id="como">
-  <div class="wrap">
-    <span class="tag rev" style="background:rgba(242,140,40,.18);color:#FFC58C"><i></i>Cómo funciona</span>
-    <h2 class="titulo rev">Vos no tocás nada. <em class="s">El análisis te llega solo.</em></h2>
-    <p class="bajada rev">Un sistema automático que corre cada semana: junta los datos, los limpia, los analiza, predice y te manda el resultado.</p>
-    <div class="flujo rev">
-      <svg viewBox="0 0 1120 150" id="flujoSvg" aria-label="Mercado Libre, Apify, Make, actor Metis y tu mail">
-        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,.45)"/></marker></defs>
-        <g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="7 7" class="lineas-flujo">
-          <path id="fp0" d="M196 75H262" marker-end="url(#fl)"/><path id="fp1" d="M420 75H486" marker-end="url(#fl)"/><path id="fp2" d="M644 75H710" marker-end="url(#fl)"/><path id="fp3" d="M868 75H934" marker-end="url(#fl)"/>
-        </g>
-        <g class="nodos" font-family="Space Grotesk, sans-serif" text-anchor="middle">
-          <g><rect x="38" y="35" width="158" height="80" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/><text x="117" y="70" fill="#fff" font-size="18" font-weight="700">Mercado Libre</text><text x="117" y="94" fill="#AEB8D3" font-size="13" font-family="Inter">publicaciones</text></g>
-          <g><rect x="262" y="35" width="158" height="80" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/><text x="341" y="70" fill="#fff" font-size="18" font-weight="700">Apify</text><text x="341" y="94" fill="#AEB8D3" font-size="13" font-family="Inter">scraper</text></g>
-          <g><rect x="486" y="35" width="158" height="80" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/><text x="565" y="70" fill="#fff" font-size="18" font-weight="700">Make</text><text x="565" y="94" fill="#AEB8D3" font-size="13" font-family="Inter">orquesta</text></g>
-          <g><rect x="710" y="35" width="158" height="80" rx="18" fill="rgba(242,140,40,.18)" stroke="#F28C28" stroke-width="2"/><text x="789" y="70" fill="#fff" font-size="18" font-weight="700">Actor Metis</text><text x="789" y="94" fill="#FFC58C" font-size="13" font-family="Inter">ETL · EDA · modelo</text></g>
-          <g><rect x="934" y="35" width="158" height="80" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/><text x="1013" y="70" fill="#fff" font-size="18" font-weight="700">Tu mail</text><text x="1013" y="94" fill="#AEB8D3" font-size="13" font-family="Inter">y tablero</text></g>
-        </g>
-        <g id="puntos"></g>
-      </svg>
-    </div>
-    <div class="pasos">
-      <div class="paso rev"><span class="n">01</span><h4>Relevamos</h4><p>Las publicaciones de tu competencia en Mercado Libre, en las búsquedas de tu rubro.</p></div>
-      <div class="paso rev"><span class="n">02</span><h4>Limpiamos</h4><p>Sacamos duplicados y precios absurdos, unificamos marcas y detectamos combos.</p></div>
-      <div class="paso rev"><span class="n">03</span><h4>Comparamos</h4><p>Cada precio contra el promedio de su categoría, con un score de costo-beneficio.</p></div>
-      <div class="paso rev"><span class="n">04</span><h4>Predecimos</h4><p>Un modelo de machine learning marca qué productos van a rotar.</p></div>
-      <div class="paso rev"><span class="n">05</span><h4>Te avisamos</h4><p>El reporte llega a tu mail cada semana, listo para decidir.</p></div>
-    </div>
-    <div class="mail-mock" id="mailMock">
-      <div class="barra"><i></i><i></i><i></i></div>
-      <div class="cab"><b>Tu semana en Mercado Libre · Seguridad para el hogar</b><p>De: Metis Analytics · Reporte semanal · 1.088 publicaciones analizadas</p></div>
-      <div class="cuerpo" id="mailFilas"></div>
+<section class="bloque" id="servicio"><div class="wrap">
+  <div class="cab-sec"><p class="eti rv">Qué incluye</p><h2 class="rv">No es una plataforma más. <span>Es tu equipo de datos.</span></h2><p class="rv">Las plataformas te dan datos para que los analices vos. Nosotros te damos la decisión hecha y te acompañamos.</p></div>
+  <div class="bento">
+    <div class="cel c1 rv"><h3>Precios frente a tu categoría</h3><p>Sabés al instante qué está caro, qué está barato y cuánto margen tenés.</p><div style="margin-top:28px;font:700 64px var(--d);color:var(--lima)">7,1 %<span style="display:block;font:500 14px var(--b);color:#B7C2DA;margin-top:4px">del mercado está en precio. El resto, caro o barato sin saberlo.</span></div><div class="semaforo" id="semaforo"></div></div>
+    <div class="cel c2 rv"><h3>Predicción de rotación</h3><p>Qué productos se van a vender, aunque todavía no los tengas.</p><svg class="anillo" viewBox="0 0 190 190"><circle class="base" cx="95" cy="95" r="80"/><circle class="val" id="anillo" cx="95" cy="95" r="80"/><text x="95" y="108" id="anilloTxt">0/10</text></svg></div>
+    <div class="cel c3 rv"><h3>Reporte por mail</h3><p>Todos los lunes. Sin entrar a ningún sistema.</p></div>
+    <div class="cel c4 rv"><h3>Promos de la competencia</h3><p>Quién da cuotas, envío gratis o descuento.</p><div class="chips"><span>12 cuotas</span><span>Envío gratis</span><span>−15 %</span></div></div>
+    <div class="cel c5 rv"><h3>Acompañamiento</h3><p>Te explicamos los datos en tu idioma. Reunión mensual en el plan Pro.</p></div>
+  </div>
+</div></section>
+
+<section class="rubros"><div class="wrap">
+  <h2 class="rv">Hoy seguridad.<br>Mañana, <span class="tipeo" id="tipeo">herramientas</span><span class="cursor"></span></h2>
+  <p class="rv">El mismo sistema sirve para cualquier rubro de Mercado Libre: cambiamos las búsquedas y el modelo compara cada producto con su propia categoría, sin reentrenar.</p>
+</div></section>
+
+<section class="bloque" id="planes"><div class="wrap">
+  <div class="cab-sec"><p class="eti rv">Planes</p><h2 class="rv">Empezá sin riesgo. <span>Seguí si te sirve.</span></h2></div>
+  <div class="planes">
+    <div class="plan rv"><b>Piloto</b><div class="pr">Gratis <small>30 días</small></div><ul><li>1 rubro</li><li>Reporte semanal completo</li><li>Medimos tu ahorro real</li></ul><a class="btn sec" style="border:1px solid var(--linea)" href="#piloto">Pedir el piloto</a></div>
+    <div class="plan dest rv"><b>Básico</b><div class="pr">US$ 30 <small>por mes</small></div><ul><li>1 rubro</li><li>Reporte semanal por mail</li><li>Precios y oportunidades</li><li>Predicción de rotación</li></ul><a class="btn nar" href="#piloto">Empezar <span class="fl">→</span></a></div>
+    <div class="plan rv"><b>Pro</b><div class="pr">US$ 60 <small>por mes</small></div><ul><li>Hasta 3 rubros</li><li>Dos reportes por semana</li><li>Reunión mensual</li><li>Alertas de baja de precio</li></ul><a class="btn sec" style="border:1px solid var(--linea)" href="#piloto">Hablemos</a></div>
+  </div>
+  <p class="ahorro-linea rv">Si tu equipo pierde <b>12 horas por semana</b> relevando precios, eso son unos <b>US$ 222 por mes</b> de sueldo. Con el plan Básico te quedan <b>US$ 193 libres</b> y el servicio se paga en 4 días.</p>
+</div></section>
+
+<section class="piloto" id="piloto"><div class="wrap grid">
+  <div>
+    <p class="eti rv">Piloto de 30 días</p>
+    <h2 class="rv" style="margin-top:12px">¿Arrancamos esta semana?</h2>
+    <p class="rv" style="font-size:18px;line-height:1.55;color:var(--gris);margin-top:16px;max-width:460px">Elegís el rubro, te mandamos el primer reporte y medimos juntos cuánto te ahorrás. Si no te sirve, no pagás nada.</p>
+    <div class="equipo rv">
+      <div class="miembro"><div class="av" style="background:var(--naranja)">RS</div><div><b>Ramiro Spandrio</b><span>Business · líder del equipo</span></div></div>
+      <div class="miembro"><div class="av" style="background:var(--cielo)">HG</div><div><b>Helen Garcia</b><span>Solution Engineer</span></div></div>
+      <div class="miembro"><div class="av" style="background:var(--lima)">YJ</div><div><b>Yamila Jordan</b><span>Data Scientist</span></div></div>
     </div>
   </div>
-</section>
+  <form class="fp rv" id="formPiloto">
+    <input name="nombre" placeholder="Tu nombre" required>
+    <input name="comercio" placeholder="Tu comercio" required>
+    <select name="rubro" required><option value="">¿Qué rubro querés analizar?</option><option>Seguridad para el hogar</option><option>Electrónica</option><option>Herramientas</option><option>Hogar y deco</option><option>Otro</option></select>
+    <input name="email" type="email" placeholder="Tu mail" required>
+    <button class="btn nar" type="submit">Quiero mi piloto <span class="fl">→</span></button>
+    <div class="gracias" id="gracias">Listo. Se abrió tu correo con el pedido. Te respondemos en menos de 48 horas.</div>
+  </form>
+</div></section>
 
-<!-- ================= DEMO ================= -->
-<section class="bloque" id="demo">
-  <div class="wrap">
-    <span class="tag rev"><i></i>Probalo · datos reales del 18/11/2026</span>
-    <h2 class="titulo rev">Jugá con <em class="s">tu mercado.</em></h2>
-    <p class="bajada rev">Todo lo que ves corre en tu navegador con los datos y el modelo reales de Metis: 1.088 publicaciones de cámaras, alarmas y cerraduras.</p>
-    <div class="tabs rev" role="tablist">
-      <button class="tab on" data-tab="caro">¿Estás caro o barato?</button>
-      <button class="tab" data-tab="modelo">Probá el modelo</button>
-      <button class="tab" data-tab="oport">Oportunidades</button>
-      <button class="tab" data-tab="mapa">Mapa del mercado</button>
-    </div>
+<footer><div class="wrap"><span>Metis Analytics · metisanalytics.com.ar</span><a href="mailto:somosmetisanalytics@gmail.com">somosmetisanalytics@gmail.com</a><span>Datos de Mercado Libre Argentina relevados el 18/11/2026</span></div></footer>
 
-    <div class="panel on" id="p-caro">
-      <div class="dos">
-        <div>
-          <div class="campo"><label>Categoría</label><div class="chips" id="catCaro"></div></div>
-          <div class="campo"><label>Tu precio <span>en pesos</span></label><div class="input-precio">$<input id="precioCaro" inputmode="numeric" value="189.999"></div></div>
-          <div class="campo"><input type="range" id="sliderCaro" min="0" max="1000" value="500" aria-label="Ajustar precio"></div>
-        </div>
-        <div class="resultado">
-          <div class="veredicto" id="verCaro">—</div>
-          <p class="bajada" id="txtCaro" style="font-size:16px"></p>
-          <div class="regla">
-            <div class="zonas"><div style="flex:80;background:#BFD3FF"></div><div style="flex:20;background:#FFC58C"></div><div style="flex:80;background:#FFC9D5"></div></div>
-            <div class="aguja" id="agujaCaro"><b id="agujaTxt">0 %</b></div>
-          </div>
-          <div class="regla-ejes"><span>−90 % · más barato</span><span>promedio</span><span>+90 % · más caro</span></div>
-          <div class="datos3">
-            <div><b id="d1">—</b><span>precio promedio de la categoría</span></div>
-            <div><b id="d2">—</b><span>del mercado está más barato que vos</span></div>
-            <div><b id="d3">—</b><span>rota mucho en tu banda de precio</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-modelo">
-      <div class="dos">
-        <div>
-          <div class="campo"><label>Categoría</label><div class="chips" id="catMod"></div></div>
-          <div class="campo"><label>Precio <span id="lPrecio"></span></label><input type="range" id="mPrecio" min="0" max="1000" value="400"></div>
-          <div class="campo"><label>Descuento <span id="lDesc"></span></label><input type="range" id="mDesc" min="0" max="60" value="0"></div>
-          <div class="campo"><label>Rating <span id="lRat"></span></label><input type="range" id="mRat" min="0" max="50" value="46"></div>
-          <div class="campo"><label>Cantidad de reseñas <span id="lRes"></span></label><input type="range" id="mRes" min="0" max="100" value="30"></div>
-          <div class="toggles" id="mTog">
-            <div class="toggle on" data-k="envio">Envío gratis<span class="sw"></span></div>
-            <div class="toggle" data-k="cuotas">Cuotas sin interés<span class="sw"></span></div>
-            <div class="toggle" data-k="oficial">Tienda oficial<span class="sw"></span></div>
-            <div class="toggle" data-k="combo">Es combo o kit<span class="sw"></span></div>
-          </div>
-        </div>
-        <div class="resultado" style="text-align:center">
-          <div class="anillo">
-            <svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="104" fill="none" stroke="#E6E0D3" stroke-width="18"/><circle id="aro" cx="120" cy="120" r="104" fill="none" stroke="#F28C28" stroke-width="18" stroke-linecap="round" stroke-dasharray="653.5" stroke-dashoffset="653.5" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .4s"/></svg>
-            <div><div class="v" id="probV">0<small>%</small></div><div class="l">probabilidad de<br>alta rotación</div></div>
-          </div>
-          <div class="veredicto" id="verMod" style="font-size:32px">—</div>
-          <p class="nota">Modelo general de Metis: Random Forest de 200 árboles con variables relativas a cada categoría. Validación cruzada 0,893 y test 0,931 en el modelo general. Es una estimación: la confirmamos con tus ventas en el piloto.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-oport">
-      <div class="filtros">
-        <div class="chips" id="catOp"></div>
-        <select id="ordenOp" aria-label="Ordenar">
-          <option value="prob">Más probable que rote</option>
-          <option value="score">Mejor costo-beneficio</option>
-          <option value="dist">Más barato vs su categoría</option>
-        </select>
-      </div>
-      <div class="cards" id="cardsOp"></div>
-      <div class="mas"><button class="btn sec" id="masOp">Ver más oportunidades</button></div>
-    </div>
-
-    <div class="panel" id="p-mapa">
-      <div class="veredicto" style="font-size:30px">Solo el <em class="s">7,1 %</em> del mercado está cerca del precio promedio de su categoría.</div>
-      <p class="bajada" style="font-size:16px">Cada punto es una publicación. A la izquierda, más barata que su categoría; arriba, mejor costo-beneficio. Pasá el mouse para ver cuál es.</p>
-      <svg id="scatter" viewBox="0 0 1060 460"></svg>
-      <div class="leyenda"><span><i style="background:#3D63D6"></i>Más de 10 % abajo del promedio</span><span><i style="background:#F28C28"></i>Dentro de ±10 %</span><span><i style="background:#E0577D"></i>Más de 10 % arriba</span><span>Tamaño: probabilidad de alta rotación</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= NÚMEROS ================= -->
-<section class="bloque" id="numeros" style="padding-top:40px">
-  <div class="wrap">
-    <span class="tag rev"><i></i>Transparencia</span>
-    <h2 class="titulo rev">Modelo y negocio, <em class="s">en números.</em></h2>
-    <p class="bajada rev">Primero la métrica de negocio, después la del modelo. Comparamos 6 modelos con validación cruzada de 5 folds y nos quedamos con el mejor.</p>
-    <div class="grid">
-      <div class="card-modelo rev">
-        <span class="sello">Datos verificables en GitHub</span>
-        <span class="tag" style="background:rgba(255,255,255,.12);color:#fff"><i></i>Random Forest · modelo de seguridad</span>
-        <div class="k">
-          <div><b class="acc" data-cuenta="0.918" data-dec="3">0</b><span>accuracy en validación cruzada</span></div>
-          <div><b data-cuenta="0.917" data-dec="3">0</b><span>accuracy en test</span></div>
-          <div><b data-cuenta="0.83" data-dec="2">0</b><span>F1 en test</span></div>
-          <div><b data-cuenta="0.957" data-dec="3">0</b><span>precisión: cuando dice que rota, acierta</span></div>
-        </div>
-        <div class="modelos" id="modelos"></div>
-        <hr>
-        <p class="pie"><b>En simple:</b> de cada 10 productos que revisamos, en 9 acertamos si se va a vender bien o no. Así sabés qué stockear antes de comprar.</p>
-        <p class="pie">Train 0,940 contra validación 0,918: <b>sin sobreajuste</b>. Los vendidos no entran al modelo, así no hay trampa.</p>
-      </div>
-      <div class="lado">
-        <div class="kpi rev"><div class="top"><b><span data-cuenta="7.1" data-dec="1">0</span> %</b><span class="pill">Métrica de negocio</span></div><p>del mercado tiene un precio dentro de ±10 % del promedio de su categoría. El resto está caro o barato sin saberlo.</p></div>
-        <div class="kpi rev"><div class="top"><b>×<span data-cuenta="2.2" data-dec="1">0</span></b><span class="pill">Rotación</span></div><p>Los productos más baratos que su categoría rotan más del doble que los caros: 33,6 % contra 15,1 %.</p></div>
-        <div class="kpi rev"><div class="top"><b><span data-cuenta="1102">0</span></b><span class="pill">Datos reales</span></div><p>publicaciones relevadas el 18/11/2026 en 4 búsquedas. Después de la limpieza del actor general quedan 1.088 para analizar.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CALCULADORA ================= -->
-<section class="bloque" id="calculadora" style="padding-top:40px">
-  <div class="wrap">
-    <span class="tag rev" style="background:#E6DDFB;color:#5B3FC4"><i style="background:#5B3FC4"></i>Calculadora de impacto</span>
-    <h2 class="titulo rev">¿Cuánto te <em class="s">ahorrás?</em></h2>
-    <div class="calc rev">
-      <div>
-        <div class="campo"><label>Horas por semana relevando precios <span id="cH"></span></label><input type="range" id="calcH" min="1" max="40" value="12"></div>
-        <div class="campo"><label>Valor de una hora de tu equipo <span id="cV"></span></label><input type="range" id="calcV" min="2" max="20" step="0.1" value="4.3"></div>
-        <div class="campo"><label>Plan</label><div class="seg" id="calcPlan"><button data-p="30" class="on">Básico · US$ 30</button><button data-p="60">Pro · US$ 60</button></div></div>
-        <p class="supuestos">Valor por defecto: vendedor de comercio categoría A, convenio 130/75, noviembre 2026, $1.396.069 brutos sobre 200 horas al mes, a $1.630 por dólar. Sin cargas sociales.</p>
-      </div>
-      <div class="salida">
-        <span class="tag" style="background:#EFEAFF;color:#5B3FC4"><i style="background:#5B3FC4"></i>Ahorro neto por mes</span>
-        <div class="grande" style="margin-top:18px">US$ <span id="cNeto">0</span></div>
-        <div class="lineas">
-          <div><span>Horas que recuperás por mes</span><b id="cHoras">0</b></div>
-          <div><span>Valor de ese tiempo</span><b id="cValor">0</b></div>
-          <div><span>Cuota de Metis</span><b id="cCuota">0</b></div>
-          <div><span>Retorno sobre la cuota</span><b id="cROI">0</b></div>
-          <div style="border:0;padding:0"><span>Metis se paga en</span><b id="cDias">0</b></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICIOS ================= -->
-<section class="bloque" id="servicios" style="padding-top:40px">
-  <div class="wrap">
-    <span class="tag rev"><i></i>Qué incluye</span>
-    <h2 class="titulo rev">No es una plataforma más. <em class="s">Es tu equipo de datos.</em></h2>
-    <p class="bajada rev">Las plataformas te dan datos para que los analices vos. Nosotros te damos la decisión hecha y te acompañamos.</p>
-  </div>
-  <div class="abanico" id="abanico">
-    <div class="carta c1"><div class="stk" data-sticker="lupa"></div><h3>precios</h3><hr><ul><li>Distancia al promedio</li><li>Semáforo por categoría</li><li>Score costo-beneficio</li><li>Alertas de bajas</li></ul></div>
-    <div class="carta c2"><div class="stk" data-sticker="grafico"></div><h3>predicción</h3><hr><ul><li>Qué va a rotar</li><li>Aunque no lo vendas</li><li>Modelo validado</li><li>Para entrar a un rubro</li></ul></div>
-    <div class="carta c3"><div class="stk" data-sticker="rayo"></div><h3>reporte</h3><hr><ul><li>Llega cada semana</li><li>Directo a tu mail</li><li>Tablero interactivo</li><li>Sin tocar nada</li></ul></div>
-    <div class="carta c4"><div class="stk" data-sticker="carrito"></div><h3>promos</h3><hr><ul><li>Cuotas de la competencia</li><li>Envío gratis</li><li>Descuentos activos</li><li>Cuándo promocionar</li></ul></div>
-    <div class="carta c5"><div class="stk" data-sticker="estrella"></div><h3>acompañamiento</h3><hr><ul><li>Te explicamos los datos</li><li>En tu idioma</li><li>Reunión mensual (Pro)</li><li>Piloto de 30 días</li></ul></div>
-  </div>
-</section>
-
-<!-- ================= MULTIRRUBRO ================= -->
-<section class="bloque" id="rubros">
-  <div class="wrap">
-    <span class="tag rev" style="background:rgba(14,26,58,.1);color:var(--navy)"><i style="background:var(--navy)"></i>Multirrubro</span>
-    <h2 class="titulo rev">Hoy seguridad.<br>Mañana, <span class="tipeo" id="tipeo">herramientas</span><span class="cursor"></span></h2>
-    <p class="bajada rev"><b>Primer rubro: seguridad para el hogar conectado.</b> Cámaras WiFi, kits CCTV, alarmas y cerraduras digitales. Ahí ya probamos todo con datos reales.</p>
-    <div class="rub-grid">
-      <div class="rev"><b>Cambiás las búsquedas</b><p>Nos decís tu rubro y qué buscar. El actor general de Metis arma el análisis solo.</p></div>
-      <div class="rev"><b>Sin reentrenar</b><p>El modelo compara cada producto con su propia categoría, así sirve para cualquier rubro.</p></div>
-      <div class="rev"><b>Mismo reporte</b><p>Precio contra la categoría, oportunidades y predicción, con el EDA en PDF.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PLANES ================= -->
-<section class="bloque" id="planes">
-  <div class="wrap">
-    <span class="tag rev"><i></i>Planes</span>
-    <h2 class="titulo rev">Empezá <em class="s">sin riesgo.</em></h2>
-    <p class="bajada rev">Con 12 horas por semana relevando precios, tu equipo gasta unos US$&nbsp;222 de sueldo por mes. Con el plan Básico te quedan US$&nbsp;193 libres y el servicio se paga en 4 días.</p>
-    <div class="planes">
-      <div class="plan rev"><span class="nom">Piloto</span><div class="pre">Gratis <small>30 días</small></div><ul><li>1 rubro</li><li>Reporte semanal</li><li>Medimos tu ahorro real</li></ul><a class="btn sec" href="#contacto">Pedir el piloto</a></div>
-      <div class="plan dest rev"><span class="badge">El más elegido</span><span class="nom">Básico</span><div class="pre">US$ 30 <small>por mes</small></div><ul><li>1 rubro</li><li>Reporte semanal por mail</li><li>Tablero interactivo</li><li>Oportunidades y predicción</li></ul><a class="btn prim" href="#contacto">Empezar</a></div>
-      <div class="plan rev"><span class="nom">Pro</span><div class="pre">US$ 60 <small>por mes</small></div><ul><li>Hasta 3 rubros</li><li>Reporte dos veces por semana</li><li>Reunión mensual con el equipo</li><li>Alertas de bajas de precio</li></ul><a class="btn sec" href="#contacto">Hablemos</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACTO ================= -->
-<footer id="contacto">
-  <div class="sticker" data-sticker="etiqueta" style="width:104px;right:4%;top:28px;transform:rotate(12deg)"></div>
-  <div class="wrap">
-    <span class="tag" style="background:rgba(242,140,40,.18);color:#FFC58C"><i></i>Piloto de 30 días</span>
-    <h2 class="titulo">¿Arrancamos <em class="s">esta semana?</em></h2>
-    <div class="cta-grid">
-      <form class="piloto" id="formPiloto">
-        <input name="nombre" placeholder="Tu nombre" required>
-        <input name="comercio" placeholder="Tu comercio" required>
-        <select name="rubro" required>
-          <option value="">¿Qué rubro querés analizar?</option>
-          <option>Seguridad para el hogar</option><option>Electrónica</option><option>Herramientas</option><option>Hogar y deco</option><option>Otro</option>
-        </select>
-        <input name="email" type="email" placeholder="Tu mail" required>
-        <button class="btn prim" type="submit" style="justify-content:center">Quiero mi piloto <span class="flecha">→</span></button>
-        <div class="gracias" id="gracias">¡Listo! Se abrió tu correo con el pedido. Te respondemos en menos de 48 horas.</div>
-      </form>
-      <div class="equipo">
-        <h4>El equipo</h4>
-        <div class="miembro"><div class="av" style="background:var(--naranja)">RS</div><div><b>Ramiro Spandrio</b><span>Business · líder del equipo</span></div></div>
-        <div class="miembro"><div class="av" style="background:var(--cielo)">HG</div><div><b>Helen Garcia</b><span>Solution Engineer</span></div></div>
-        <div class="miembro"><div class="av" style="background:var(--lima)">YJ</div><div><b>Yamila Jordan</b><span>Data Scientist</span></div></div>
-        <a class="btn sec" style="color:var(--crema);margin-top:8px;justify-content:center" href="https://github.com/spandrio/metis-capstone" target="_blank" rel="noopener">Ver el código en GitHub</a>
-      </div>
-    </div>
-    <div class="pie-final"><span>Metis Analytics · Capstone Project · Samsung Innovation Campus 2026 · Comisión 1</span><span><a href="mailto:somosmetisanalytics@gmail.com">somosmetisanalytics@gmail.com</a></span><span>Datos de Mercado Libre Argentina relevados el 18/11/2026</span></div>
-  </div>
-</footer>
-
-<div class="tip" id="tip"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/datos.js"></script>
-<script src="app.js"></script>
+<script src="comun.js"></script>
+<script>
+/* ---------- nav ---------- */
+const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('sol', scrollY > 30), { passive: true });
+
+/* ---------- gradiente vivo del hero ---------- */
+(function gradiente() {
+  const cv = $('#grad'), x = cv.getContext('2d');
+  const blobs = [
+    { c: '#F28C28', r: .55, ax: .78, ay: .12, sx: .00031, sy: .00023 },
+    { c: '#FF9EB1', r: .45, ax: .95, ay: .45, sx: .00027, sy: .00035 },
+    { c: '#8FB7FF', r: .5, ax: .6, ay: .35, sx: .00022, sy: .00029 },
+    { c: '#D7F36B', r: .38, ax: .85, ay: .7, sx: .00035, sy: .00019 },
+    { c: '#F6C177', r: .42, ax: .45, ay: .05, sx: .00019, sy: .00033 }
+  ];
+  let w, h;
+  const tam = () => { const d = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); };
+  tam(); addEventListener('resize', tam);
+  const dibujar = t => {
+    x.fillStyle = '#FBF6EE'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'multiply';
+    blobs.forEach((b, i) => {
+      const cx = (b.ax + Math.sin(t * b.sx + i) * .12) * w, cy = (b.ay + Math.cos(t * b.sy + i * 2) * .14) * h, r = b.r * Math.max(w, h);
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, b.c); g.addColorStop(1, 'rgba(251,246,238,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+    });
+    x.globalCompositeOperation = 'source-over';
+    if (!REDUCE) requestAnimationFrame(dibujar);
+  };
+  requestAnimationFrame(dibujar);
+})();
+
+/* ---------- tablero en vivo con datos reales ---------- */
+const BANDA = { abajo: ['ab', 'Barato'], dentro: ['de', 'En precio'], arriba: ['ar', 'Caro'] };
+(function tablero() {
+  const opps = MERCADO.filter(r => r.prob_vende_mucho >= .5 && banda(r.distancia_precio_prom_pct) !== 'arriba');
+  contar($('#tk1'), MERCADO.length, { dur: 1600 }); contar($('#tk2'), 7.1, { dec: 1, suf: ' %', dur: 1600 }); contar($('#tk3'), opps.length, { dur: 1600 });
+  const n = 22, cajas = Array(n).fill(0), min = -100, max = 200;
+  MERCADO.forEach(r => { const v = clamp(r.distancia_precio_prom_pct, min, max - .01); cajas[Math.floor((v - min) / (max - min) * n)]++; });
+  const top = Math.max(...cajas);
+  $('#barras').innerHTML = cajas.map((c, i) => { const centro = min + (i + .5) * (max - min) / n; const col = centro < -10 ? '#C9E86A' : centro > 10 ? '#FFB3A6' : '#8FB7FF'; return `<i style="background:${col}" data-h="${Math.max(4, c / top * 96)}"></i>`; }).join('');
+  setTimeout(() => $$('#barras i').forEach((b, i) => setTimeout(() => b.style.height = b.dataset.h + 'px', i * 40)), 300);
+  const lista = MERCADO.filter(r => r.titulo.length > 20).sort(() => Math.random() - .5);
+  let k = 0;
+  const filas = () => {
+    const sel = lista.slice(k, k + 3); k = (k + 3) % (lista.length - 3);
+    $('#filas').innerHTML = sel.map((r, i) => { const b = BANDA[banda(r.distancia_precio_prom_pct)]; return `<div class="tb-fila" style="animation-delay:${i * .12}s"><span class="t">${r.titulo}</span><span class="pill ${b[0]}">${b[1]}</span><b>${fmt(r.prob_vende_mucho * 100)} %</b></div>`; }).join('');
+  };
+  filas(); if (!REDUCE) setInterval(filas, 3200);
+  const avisos = [`Encontramos ${opps.length} oportunidades para stockear esta semana.`, 'Bajaron 3 precios en tu categoría: revisá tus cerraduras.', 'Tus cámaras están 12 % arriba del promedio.'];
+  let a = 0; if (!REDUCE) setInterval(() => { a = (a + 1) % avisos.length; $('#avisoTxt').textContent = avisos[a]; }, 4200);
+  // inclinación suave con el mouse, como en las webs de producto
+  const tb = $('#tablero');
+  addEventListener('mousemove', e => { if (REDUCE || innerWidth < 960) return; const rx = (e.clientY / innerHeight - .5) * -6, ry = (e.clientX / innerWidth - .5) * 8 - 9; tb.style.transform = `perspective(1600px) rotateY(${ry}deg) rotateX(${4 + rx}deg)`; });
+})();
+
+/* ---------- relato con scroll: los puntos son publicaciones reales ---------- */
+(function relato() {
+  const cv = $('#puntos'), x = cv.getContext('2d'), sec = $('.relato');
+  const muestra = MERCADO.filter((_, i) => i % 2 === 0).slice(0, 520);
+  const CAT_COL = { 'Cámaras / Kits CCTV': '#8FB7FF', 'Cerraduras digitales': '#F28C28', 'Alarmas inteligentes': '#D7F36B' };
+  let w, h, P = [];
+  const rnd = s => { const v = Math.sin(s * 9301 + 49297) * 233280; return v - Math.floor(v); };
+  function layout() {
+    const d = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    const padX = 36, padTop = 60, padBot = 50, aw = w - padX * 2, ah = h - padTop - padBot;
+    // etapa 2: grilla por categoría
+    const cats = Object.keys(CAT_COL), cols = Math.max(14, Math.floor(aw / 15));
+    const porCat = {}; cats.forEach(c => porCat[c] = 0);
+    // etapa 3: histograma de distancia al promedio
+    const nb = Math.floor(aw / 12), alt = Array(nb).fill(0);
+    P = muestra.map((r, i) => {
+      const cat = CAT_COL[r.categoria] ? r.categoria : cats[i % 3];
+      const ci = cats.indexOf(cat), idx = porCat[cat]++;
+      const g = { x: padX + (idx % cols) * (aw / cols) + 6, y: padTop + ci * (ah / 3) + Math.floor(idx / cols) * 13 + 10 };
+      const v = clamp(r.distancia_precio_prom_pct, -100, 199.9), bi = Math.floor((v + 100) / 300 * nb), hh = alt[bi]++;
+      const hist = { x: padX + bi * (aw / nb) + 6, y: h - padBot - hh * 11 - 6 };
+      return { r, cat, b: banda(r.distancia_precio_prom_pct), rota: r.prob_vende_mucho >= .5,
+        s0: { x: padX + rnd(i + 1) * aw, y: padTop + rnd(i + 7) * ah }, s1: g, s2: hist, s3: hist,
+        s4: { x: w / 2 + (rnd(i + 3) - .5) * 60, y: h * .35 + (rnd(i + 5) - .5) * 40 } };
+    });
+  }
+  layout(); addEventListener('resize', layout);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const colB = { abajo: '#A8CF3A', dentro: '#5C86E0', arriba: '#EF7A66' };
+  const mix = (a, b, t) => a + (b - a) * t;
+  let etapa = -1;
+  const pasos = $$('.paso'), barras = $$('#prog i');
+  function dibujar(prog) {
+    const st = clamp(prog * 4, 0, 4), k = Math.min(3, Math.floor(st)), t = ease(clamp(st - k, 0, 1));
+    const e = Math.round(st);
+    if (e !== etapa) {
+      etapa = e;
+      pasos.forEach((p, i) => p.classList.toggle('on', i === e)); barras.forEach((b, i) => b.classList.toggle('on', i <= e));
+      $('#ejes').classList.toggle('on', e === 2 || e === 3);
+      $('#mail').classList.toggle('on', e === 4);
+      const ley = $('#leyenda');
+      ley.classList.toggle('on', e >= 1 && e <= 3);
+      ley.innerHTML = e === 1 ? '<span><i style="background:#8FB7FF"></i>Cámaras</span><span><i style="background:#F28C28"></i>Cerraduras</span><span><i style="background:#D7F36B"></i>Alarmas</span>'
+        : e === 2 ? '<span><i style="background:#A8CF3A"></i>Barato</span><span><i style="background:#5C86E0"></i>En precio</span><span><i style="background:#EF7A66"></i>Caro</span>'
+        : '<span><i style="background:#F28C28"></i>Va a rotar</span><span><i style="background:#D6D2C8"></i>Rotación estándar</span>';
+    }
+    x.clearRect(0, 0, w, h);
+    const tm = performance.now() / 1000;
+    P.forEach((p, i) => {
+      const A = p['s' + k], B = p['s' + (k + 1)];
+      let px = mix(A.x, B.x, t), py = mix(A.y, B.y, t);
+      if (k === 0 && t < .05) { px += Math.sin(tm + i) * 3; py += Math.cos(tm * 1.3 + i) * 3; }
+      let col, rad = 4.2, al = 1;
+      const colA = [CAT_COL[p.cat] || '#8FB7FF', CAT_COL[p.cat] || '#8FB7FF', colB[p.b], p.rota ? '#F28C28' : '#D6D2C8', p.rota ? '#F28C28' : '#D6D2C8'];
+      const c0 = k === 0 ? '#0E1A3A' : colA[k], c1 = colA[k + 1];
+      col = t < .5 ? c0 : c1;
+      if (k === 0 && t < .5) { al = .55; }
+      if (k === 2 && p.rota) rad = mix(4.2, 5.4, t);
+      if (k === 3) { al = p.rota ? 1 - t : 1 - t; rad = p.rota ? 5.4 : 4.2; }
+      x.globalAlpha = al; x.fillStyle = col; x.beginPath(); x.arc(px, py, rad, 0, 6.283); x.fill();
+    });
+    x.globalAlpha = 1;
+  }
+  const opps = MERCADO.filter(r => r.prob_vende_mucho >= .5 && banda(r.distancia_precio_prom_pct) !== 'arriba').sort((a, b) => b.prob_vende_mucho - a.prob_vende_mucho);
+  $('#mailFilas').innerHTML = opps.slice(0, 6).map(r => { const b = BANDA[banda(r.distancia_precio_prom_pct)]; return `<div class="tb-fila"><span class="t">${r.titulo}</span><span class="pill ${b[0]}">${b[1]}</span><b>${pesos(r.precio)}</b></div>`; }).join('');
+  let ultimo = -1;
+  const bucle = () => {
+    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+    const prog = clamp(-r.top / total, 0, 1);
+    if (prog !== ultimo || prog === 0) { dibujar(prog); ultimo = prog; }
+    requestAnimationFrame(bucle);
+  };
+  requestAnimationFrame(bucle);
+})();
+
+/* ---------- bento ---------- */
+(function bento() {
+  const ej = [MERCADO.find(r => banda(r.distancia_precio_prom_pct) === 'abajo' && r.titulo.length > 25), MERCADO.find(r => banda(r.distancia_precio_prom_pct) === 'dentro' && r.titulo.length > 25), MERCADO.find(r => banda(r.distancia_precio_prom_pct) === 'arriba' && r.titulo.length > 25)];
+  const colB = { abajo: '#D7F36B', dentro: '#8FB7FF', arriba: '#FF9E8F' };
+  $('#semaforo').innerHTML = ej.map(r => `<div class="sem-f"><span class="t">${r.titulo}</span><div class="sem-bar"><i style="left:50%;background:${colB[banda(r.distancia_precio_prom_pct)]}" data-l="${(clamp(r.distancia_precio_prom_pct, -90, 90) + 90) / 180 * 100}"></i></div><b style="text-align:right">${r.distancia_precio_prom_pct > 0 ? '+' : ''}${fmt(r.distancia_precio_prom_pct)} %</b></div>`).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('#semaforo i').forEach(i => i.style.left = i.dataset.l + '%');
+    $('#anillo').style.strokeDashoffset = 502 * (1 - .918);
+    contar($('#anilloTxt'), 9, { suf: '/10', dur: 1400 });
+    io.disconnect();
+  }), { threshold: .3 });
+  io.observe($('.bento'));
+})();
+
+/* ---------- multirrubro: la última palabra va cambiando ---------- */
+(function tipeo() {
+  const el = $('#tipeo'), palabras = ['herramientas', 'celulares', 'repuestos', 'cosmética', 'juguetes', 'tu rubro'];
+  if (REDUCE) { el.textContent = 'tu rubro'; return; }
+  let i = 0, j = palabras[0].length, borrando = true, pausa = 0;
+  setInterval(() => {
+    if (pausa > 0) { pausa--; return; }
+    const p = palabras[i];
+    if (borrando) { j--; if (j <= 0) { borrando = false; i = (i + 1) % palabras.length; } }
+    else { j++; if (j >= palabras[i].length) { borrando = true; pausa = 18; } }
+    el.textContent = palabras[i].slice(0, Math.max(0, j)) || ' ';
+  }, 70);
+})();
+
+/* ---------- pedir piloto ---------- */
+$('#formPiloto').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const cuerpo = `Hola, soy ${d.nombre} de ${d.comercio}. Quiero el piloto de 30 días de Metis Analytics para el rubro ${d.rubro}. Mi mail es ${d.email}.`;
+  location.href = `mailto:${METIS_MAIL}?subject=${encodeURIComponent('Piloto Metis Analytics · ' + d.comercio)}&body=${encodeURIComponent(cuerpo)}`;
+  $('#gracias').style.display = 'block';
+});
+
+/* ---------- apariciones y contadores ---------- */
+revelar();
+const ioN = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; contar(el, +el.dataset.n, { dec: +(el.dataset.d || 0), suf: el.dataset.s || '', pre: el.dataset.p || '', dur: 1600 }); ioN.unobserve(el); }), { threshold: .5 });
+$$('[data-n]').forEach(el => ioN.observe(el));
+</script>
 </body>
 </html>
