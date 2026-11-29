@@ -8,6 +8,8 @@ Scraping, procesamiento y predicción de productos de **seguridad electrónica**
 
 **Sitio web con demo interactiva:** https://spandrio.github.io/metis-capstone/web/
 
+**Dominio:** metisanalytics.com.ar (registrado en NIC Argentina el 28/11/2026) · **Contacto:** somosmetisanalytics@gmail.com
+
 | Integrante | Rol | Aporte principal |
 |---|---|---|
 | Ramiro Spandrio | Business (líder del equipo) | Problema de negocio, métricas, dashboard, precio, presentación y la versión multirrubro (actor y modelo general) |
@@ -194,6 +196,9 @@ Seguimos mejorando el proyecto después del 24/11:
 
 | Fecha | Mejora |
 |---|---|
+| 28/11/2026 | **Dominio propio** metisanalytics.com.ar, con DNS en Cloudflare apuntando a GitHub Pages. La raíz del repo redirige al sitio |
+| 28/11/2026 | **Respuestas al feedback de la clienta** en el sitio y en la presentación del concurso: precio, ahorro con sus números, primer rubro y qué significa acertar 9 de cada 10. Mail de contacto propio y QR al sitio |
+| 27/11/2026 | **Escenario de Make probado** en una cuenta propia: Apify corre el actor general, una llamada a la API trae el CSV de resultados y Gmail lo manda adjunto |
 | 27/11/2026 | **Identidad de Metis Analytics** (`branding/`): logo en SVG y PNG, ícono, paleta y fondos de Zoom con los colores del sitio. El sitio suma vista previa para compartir el link |
 | 27/11/2026 | **Repositorio ordenado**: se borró la carpeta `metis-capstone/` de la primera subida, que duplicaba código viejo. Sigue disponible en el historial de commits |
 | 27/11/2026 | **Actor general más modular**: la lectura de datos pasó a `fuentes.py`, así `main.py` solo maneja el actor. En el EDA se reemplazaron los bucles anidados por `np.ndenumerate` y `bar_label` |
