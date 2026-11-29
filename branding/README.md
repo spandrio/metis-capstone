@@ -1,6 +1,6 @@
 # Identidad de Metis Analytics
 
-Logo, paleta y fondos de Zoom. Son los mismos colores y fuentes del [sitio](https://spandrio.github.io/metis-capstone/web/).
+Logo, paleta y fondos de Zoom. Son los mismos colores y fuentes del [sitio](https://metisanalytics.com.ar).
 
 ![Paleta](paleta.png)
 
