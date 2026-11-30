@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aprobar pedido · Metis Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../branding/icono.svg">
+<style>
+:root{--navy:#0E1A3A;--crema:#F6F3EC;--naranja:#F28C28;--gris:#5E6678;--linea:#E7E2D7;--verde:#2F7D4F;--rojo:#B23A2A;--b:'Inter',Arial,sans-serif;--t:'Space Grotesk',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--navy);font:400 16px/1.5 var(--b)}
+.wrap{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+header img{height:32px}
+h1{font:700 32px/1.1 var(--t);margin:0 0 6px}
+.sub{color:var(--gris);margin:0 0 24px}
+.card{background:#FDFCF9;border:1.5px solid var(--linea);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{font:600 18px var(--t);margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--gris);margin:12px 0 6px}
+input,textarea{width:100%;font:500 15.5px var(--b);padding:12px 14px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;color:var(--navy)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--naranja)}
+.nota{font-size:13.5px;color:var(--gris);margin-top:8px}
+.costo{font:600 15px var(--t);color:var(--navy)}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+button{font:600 16px var(--t);padding:16px;border:0;border-radius:12px;cursor:pointer}
+.si{background:var(--verde);color:#fff}
+.no{background:#fff;color:var(--rojo);border:1.5px solid var(--rojo)}
+button:disabled{opacity:.5;cursor:default}
+.estado{display:none;margin-top:16px;padding:16px;border-radius:12px;font-weight:500}
+.estado.ok{display:block;background:#E5F4E4;color:#1F5A36}
+.estado.mal{display:block;background:#FBEBEB;color:#8A2A1E}
+.bloqueo{text-align:center;padding:48px 16px;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="../branding/logo.svg" alt="Metis Analytics"></header>
+
+<div id="sinPermiso" class="bloqueo" hidden>
+  <h1>Enlace no válido</h1>
+  <p>Esta página solo se abre desde el botón del aviso de pedido que llega a Metis.</p>
+</div>
+
+<main id="panel" hidden>
+  <h1>Aprobar pedido</h1>
+  <p class="sub">Revisá los datos y las búsquedas. Si aprobás, el análisis corre solo y el cliente recibe su reporte por mail.</p>
+
+  <div class="card">
+    <h2>Cliente</h2>
+    <label for="nombre">Nombre</label><input id="nombre">
+    <label for="comercio">Comercio</label><input id="comercio">
+    <label for="email">Mail</label><input id="email" type="email">
+  </div>
+
+  <div class="card">
+    <h2>Qué vamos a analizar</h2>
+    <label for="rubro">Rubro</label><input id="rubro">
+    <label for="busquedas">Búsquedas en Mercado Libre, una por renglón</label>
+    <textarea id="busquedas"></textarea>
+    <p class="nota">Conviene usar 2 o 3 búsquedas concretas, como las escribiría un comprador. Ejemplo para pastelería: "moldes para tortas", "boquillas para decorar", "batidora de mano".</p>
+    <label for="maximo">Productos por búsqueda</label><input id="maximo" type="number" min="20" max="300" step="10" value="100">
+    <p class="nota">Costo estimado en Apify: <span class="costo" id="costo"></span>. El crédito gratis es de US$ 5 por mes.</p>
+  </div>
+
+  <div class="acciones">
+    <button class="si" id="aprobar">Aprobar y enviar reporte</button>
+    <button class="no" id="rechazar">Rechazar</button>
+  </div>
+  <p class="nota">Rechazar no le dice que no: le llega un mail invitándolo a comunicarse al 11 5490-6050 para analizar su caso.</p>
+  <div class="estado" id="estado"></div>
+</main>
+</div>
+
+<script>
+/* Los datos llegan en el enlace después del # para que no viajen a ningún servidor.
+   La clave "k" solo está en los avisos que recibe Metis; Make la verifica antes de hacer algo. */
+const APROBACIONES_URL = 'https://hook.us2.make.com/uo40v2b2sfh1ikybj8smx45g57x3gjdn';
+const $ = s => document.querySelector(s);
+const p = new URLSearchParams(location.hash.slice(1));
+const clave = p.get('k') || '';
+
+if (!clave) {
+  $('#sinPermiso').hidden = false;
+} else {
+  $('#panel').hidden = false;
+  $('#nombre').value = p.get('n') || '';
+  $('#comercio').value = p.get('c') || '';
+  $('#email').value = p.get('e') || '';
+  $('#rubro').value = p.get('r') || '';
+  $('#busquedas').value = (p.get('r') || '').toLowerCase();
+  history.replaceState(null, '', location.pathname);  // saca la clave de la barra de direcciones
+}
+
+const lista = () => $('#busquedas').value.split('\n').map(s => s.trim()).filter(Boolean);
+function costo() {
+  const filas = lista().length * (+$('#maximo').value || 0);
+  $('#costo').textContent = `US$ ${(filas * 0.004).toFixed(2).replace('.', ',')} (${filas} productos)`;
+}
+['#busquedas', '#maximo'].forEach(s => $(s).addEventListener('input', costo));
+costo();
+
+async function enviar(accion) {
+  const datos = { nombre: $('#nombre').value.trim(), comercio: $('#comercio').value.trim(),
+                  email: $('#email').value.trim(), rubro: $('#rubro').value.trim() };
+  const estado = $('#estado');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(datos.email)) { estado.className = 'estado mal'; estado.textContent = 'Revisá el mail del cliente.'; return; }
+  if (accion === 'aprobar' && !lista().length) { estado.className = 'estado mal'; estado.textContent = 'Escribí al menos una búsqueda.'; return; }
+  if (accion === 'rechazar' && !confirm('¿Mandar el mail de "comunicate con nosotros" a ' + datos.email + '?')) return;
+
+  const entrada = {
+    rubro: datos.rubro, modo: 'busqueda', busquedas: lista(),
+    max_por_busqueda: Math.min(300, Math.max(20, +$('#maximo').value || 100)),
+    scraper_input: { mode: 'search', country: 'AR', scrapeProductDetails: true },
+    cliente_nombre: datos.nombre, cliente_comercio: datos.comercio, cliente_email: datos.email
+  };
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  try {
+    await fetch(APROBACIONES_URL, { method: 'POST', mode: 'no-cors',
+      body: new URLSearchParams({ k: clave, accion, ...datos, entrada: JSON.stringify(entrada) }) });
+    estado.className = 'estado ok';
+    estado.textContent = accion === 'aprobar'
+      ? 'Aprobado. El análisis ya está corriendo; en unos minutos ' + datos.nombre + ' recibe su reporte y a Metis le llega una copia.'
+      : 'Listo. Le mandamos a ' + datos.nombre + ' el mail para que se comunique al 11 5490-6050.';
+  } catch {
+    estado.className = 'estado mal';
+    estado.textContent = 'No se pudo enviar. Revisá la conexión y probá de nuevo.';
+    document.querySelectorAll('button').forEach(b => b.disabled = false);
+  }
+}
+$('#aprobar').addEventListener('click', () => enviar('aprobar'));
+$('#rechazar').addEventListener('click', () => enviar('rechazar'));
+</script>
+</body>
+</html>
